@@ -1,0 +1,19 @@
+body {
+  background-color: black;
+  color: white;
+}
+
+button {
+  font-size: 40px;
+}
+
+.result-container {
+  font-size: 40px;
+}
+.result-container div {
+  margin-bottom: 16px;
+}
+.score {
+  font-weight: bold;
+  color: yellow;
+}
