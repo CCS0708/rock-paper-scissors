@@ -15,8 +15,7 @@ function getHumanChoice(choice) {
   return choice.toLowerCase();
 }
 
-let humanScore = 0;
-let computerScore = 0;
+
 
 function playRound(choice) {
   const humanChoice = getHumanChoice(choice);
@@ -40,17 +39,26 @@ function playRound(choice) {
     resultDisplay.textContent = (`You lose! ${computerChoice} beats ${humanChoice}.`);
   }
   scoreDiv.textContent = (`Current score - You: ${humanScore}, Computer: ${computerScore}`);
+
+  checkWinner();
 }
-function playGame() {
+function checkWinner() {
+  if (!(humanScore >= 5 || computerScore >= 5)) {
+    return;
+  }
+
+  const winnerDiv = document.querySelector('.winner');
   
   if (humanScore > computerScore) {
-    console.log(`Congratulations! You won the game with a score of ${humanScore} to ${computerScore}.`);
+    winnerDiv.textContent = (`Congratulations! You won the game with a score of ${humanScore} to ${computerScore}.`);
   } else if (computerScore > humanScore) {
-    console.log(`Sorry, you lost the game. The computer won with a score of ${computerScore} to ${humanScore}.`);
+    winnerDiv.textContent = (`Sorry, you lost the game. The computer won with a score of ${computerScore} to ${humanScore}.`);
   } else {
-    console.log(`The game is a tie with both you and the computer scoring ${humanScore}.`);
+    winnerDiv.textContent = (`The game is a tie with both you and the computer scoring ${humanScore}.`);
   }
 }
+let humanScore = 0;
+let computerScore = 0;
 
 const buttons = document.querySelectorAll('button');
 buttons.forEach((button) => {
