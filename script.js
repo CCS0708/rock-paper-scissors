@@ -22,22 +22,24 @@ function playRound(choice) {
   const humanChoice = getHumanChoice(choice);
   const computerChoice = getComputerChoice();
 
+  const resultDisplay = document.querySelector('.result-display');
+  const scoreDiv = document.querySelector('.score');
 
   if (humanChoice === computerChoice) {
-    console.log(`It's a tie!`);
+    resultDisplay.textContent = (`It's a tie!`);
   } else if (
     (humanChoice === "rock" && computerChoice === "scissors") ||
     (humanChoice === "paper" && computerChoice === "rock") ||
     (humanChoice === "scissors" && computerChoice === "paper")
   ) {
     humanScore++;
-    console.log(
+    resultDisplay.textContent = (
       `You win! ${humanChoice} beats ${computerChoice}.`);
   } else {
     computerScore++;
-    console.log(`You lose! ${computerChoice} beats ${humanChoice}.`);
+    resultDisplay.textContent = (`You lose! ${computerChoice} beats ${humanChoice}.`);
   }
-  console.log(`Current score - You: ${humanScore}, Computer: ${computerScore}`);
+  scoreDiv.textContent = (`Current score - You: ${humanScore}, Computer: ${computerScore}`);
 }
 function playGame() {
   
