@@ -9,16 +9,17 @@ function getComputerChoice() {
   }
 }
 
-function getHumanChoice() {
-  let choice = prompt("Enter rock, paper, or scissors:");
+function getHumanChoice(choice) {
+  // let choice = prompt("Enter rock, paper, or scissors:");
+
   return choice.toLowerCase();
 }
 
 let humanScore = 0;
 let computerScore = 0;
 
-function playRound() {
-  const humanChoice = getHumanChoice();
+function playRound(choice) {
+  const humanChoice = getHumanChoice(choice);
   const computerChoice = getComputerChoice();
 
 
@@ -39,9 +40,7 @@ function playRound() {
   console.log(`Current score - You: ${humanScore}, Computer: ${computerScore}`);
 }
 function playGame() {
-  for (let i = 0; i < 5; i++) {
-    playRound();
-  }
+  
   if (humanScore > computerScore) {
     console.log(`Congratulations! You won the game with a score of ${humanScore} to ${computerScore}.`);
   } else if (computerScore > humanScore) {
@@ -50,3 +49,10 @@ function playGame() {
     console.log(`The game is a tie with both you and the computer scoring ${humanScore}.`);
   }
 }
+
+const buttons = document.querySelectorAll('button');
+buttons.forEach((button) => {
+  button.addEventListener('click', () => {
+    playRound(button.id);
+  })
+})
